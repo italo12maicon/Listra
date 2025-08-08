@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FÓRUM PLUS DIGITAL BLACK - Seu Arsenal Digital Completo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos personalizados e animações */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f1f5f9;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #000000, #0c0a1a, #1a0a1a, #0a0a0a);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-card {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .grid > * {
+            animation-delay: calc(var(--order) * 50ms);
+        }
+
+        .tool-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 80px;
+            padding: 0.5rem;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(119, 42, 218, 0.3);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 8px rgba(99, 102, 241, 0.8), 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+        
+        .section-divider {
+            border: 0;
+            height: 2px;
+            background-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(168, 85, 247, 0.75), rgba(0, 0, 0, 0));
+            margin: 4rem 0;
+        }
+
+        /* Estilos do Pop-up */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .popup-content {
+            background: linear-gradient(145deg, #1e1b4b, #1e293b);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid #4f46e5;
+            text-align: center;
+            max-width: 90%;
+            width: 500px;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        .popup-overlay.active .popup-content {
+            transform: scale(1);
+        }
+        .popup-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            color: #9ca3af;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .popup-close:hover {
+            color: #fff;
+        }
+        .popup-timer-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background-color: #4f46e5;
+            width: 100%;
+            animation: timer 10s linear forwards;
+        }
+        @keyframes timer {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* Estilos das Notificações */
+        .notification-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .notification {
+            background-color: #10b981;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease forwards, slideOut 0.5s ease 5s forwards;
+            font-weight: 600;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(120%); }
+            to { transform: translateX(0); }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(120%); opacity: 0; }
+        }
+
+        /* Animação de Pulso para Botões */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(236, 72, 153, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(236, 72, 153, 0); }
+        }
+        .cta-button {
+            animation: pulse 2s infinite;
+        }
+
+    </style>
+</head>
+<body class="gradient-bg">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- Cabeçalho e Promessa -->
+        <header class="text-center my-12 md:my-20">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 mb-4">
+                LISTRA DO FÓRUM PLUS DIGITAL BLACK
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-8">
+                O maior acervo de ferramentas, cursos e conteúdos digitais do Brasil. Tudo o que você precisa para decolar.
+            </p>
+        </header>
+
+        <!-- Legenda dos Sinais -->
+        <div class="flex justify-center items-center gap-6 mb-12 text-slate-400">
+            <span>✅ Ativo</span>
+            <span>⛔ Em Manutenção</span>
+        </div>
+
+        <!-- Seção de Ferramentas de IA (ADSPOWER) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text">Ferramentas de IA (ADSPOWER)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 1;">✅ CHATGPT PRO</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 2;">✅ HAILUO 1-5</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 3;">✅ LEONARDO 1-3</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 4;">✅ HEYGEN - HUMVA AI</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 5;">✅ VEED PRO</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 6;">✅ DREAMFACE</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 7;">✅ CAPTIONS</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 8;">✅ DZINE AI MASTER</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 9;">✅ SORA AI 1-3</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 10;">✅ GOOGLE VEO 3</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 11;">✅ RUNWAY</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 12;">✅ GROK</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 13;">✅ IDEOGRAM</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 14;">✅ GERADOR DE IMAGENS +18</div>
+                <div class="tool-card fade-in-card rounded-lg font-bold text-purple-300" style="--order: 15;">💎 HUMANPAL AI AVATAR</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 16;">✅ GAMMAAPP</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 17;">✅ PERPLEXITY</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 18;">✅ MY IMAGES AI</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 19;">✅ EPIDEMIC SOUND</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 20;">✅ FISH AUDIO</div>
+            </div>
+        </section>
+
+        <!-- Seção de Ferramentas de Design (ADSPOWER) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text">Ferramentas de Design (ADSPOWER)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 21;">✅ CAPCUT PRO</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 22;">✅ ENVATO</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 23;">✅ MEGAJOURNEY</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 24;">✅ CANVA PRO</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 25;">✅ VEED PRO</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 26;">✅ ADOBE PHOTOSHOP</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 27;">✅ FREEPIK</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 28;">✅ FILMORA</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 29;">✅ PACK ADOBES</div>
+            </div>
+        </section>
+
+        <!-- Seção de Espionagem e SEO (ADSPOWER) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text">Espionagem e SEO (ADSPOWER)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                 <div class="tool-card fade-in-card rounded-lg" style="--order: 30;">✅ GURUKILLER PRO</div>
+                 <div class="tool-card fade-in-card rounded-lg" style="--order: 31;">⛔ SEMRUSH</div>
+            </div>
+        </section>
+        
+        <!-- Seção de Streaming (ADSPOWER) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text">Streaming (ADSPOWER)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                 <div class="tool-card fade-in-card rounded-lg" style="--order: 32;">✅ IPTV PREMIUM</div>
+                 <div class="tool-card fade-in-card rounded-lg" style="--order: 33;">✅ CRUNCHYROLL</div>
+                 <div class="tool-card fade-in-card rounded-lg" style="--order: 34;">✅ NETFLIX</div>
+                 <div class="tool-card fade-in-card rounded-lg" style="--order: 35;">✅ PARAMOUNT</div>
+                 <div class="tool-card fade-in-card rounded-lg" style="--order: 36;">✅ GLOBOPLAY</div>
+            </div>
+        </section>
+
+        <!-- DIVISOR -->
+        <hr class="section-divider">
+
+        <!-- Cabeçalho DICLOAK -->
+        <header class="text-center my-12 md:my-20">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 mb-4">
+                DICLOAK
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto">
+                Transparência total no acesso às melhores ferramentas de mineração, SEO e muito mais.
+            </p>
+            <div class="mt-8">
+                <a href="https://plusdigitalblack.com.br" target="_blank" class="cta-button inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20">
+                    Acessar o Ecossistema DICLOAK
+                </a>
+            </div>
+        </header>
+        
+        <!-- Ferramentas Gerais (DICLOAK) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text" style="text-shadow: 0 0 8px rgba(34, 197, 94, 0.8), 0 0 20px rgba(34, 197, 94, 0.5);">Ferramentas Exclusivas (DICLOAK)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 37;">ADSPARO</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 38;">AMERICAN SWIPE</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 39;">BLACK RAT</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 40;">CAPTIONS</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 41;">CLIPCHAMP</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 42;">DESIGNI</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 43;">DREAMFACE</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 44;">FISH AUDIO IA</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 45;">FREELAHUB 1-3</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 46;">GURUFLIX</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 47;">MAGE</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 48;">PACK CRIAÇÃO DE SITE</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 49;">SMART BUSCAS</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 50;">STUDIO MONKEYS</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 51;">SORA AI 1-3</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 52;">XQUIZ</div>
+            </div>
+        </section>
+
+        <!-- Plataformas de Mineração -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text" style="text-shadow: 0 0 8px rgba(234, 179, 8, 0.8), 0 0 20px rgba(234, 179, 8, 0.5);">Plataformas de Mineração</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 53;">⛏️ Adminer Diamond</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 54;">⛏️ Adheart</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 55;">⛏️ Adminer Trends</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 56;">⛏️ Bigspy</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 57;">⛏️ Droptool</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 58;">⛏️ Gurukiller</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 59;">⛏️ Spyhero</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 60;">⛏️ PipiAds</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 61;">⛏️ Minea</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 62;">⛏️ Adspy</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 63;">⛏️ Shophunter</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 64;">⛏️ Helium 10</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 65;">⛏️ Semrush</div>
+            </div>
+        </section>
+
+        <!-- Plataformas de Extensão e SEO -->
+        <section class="mb-16">
+             <div class="grid md:grid-cols-2 gap-x-12 gap-y-16">
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 text-center glow-text">Plataformas de Extensão</h2>
+                     <div class="grid grid-cols-2 gap-4">
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 66;">👾 WA SENDER</div>
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 67;">👾 PRIME SENDER</div>
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 68;">👾 ZAP VOICE PRO</div>
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 69;">👾 BK Reviews</div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold mb-8 text-center glow-text">Plataformas de SEO</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 70;">⚫️ Raven</div>
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 71;">⚫️ Answerthepublic</div>
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 72;">⚫️ Seo Site Checkup</div>
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 73;">⚫️ Seoptimer</div>
+                        <div class="tool-card fade-in-card rounded-lg" style="--order: 74;">⚫️ Crazyegg</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Plataformas de Design -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text" style="text-shadow: 0 0 8px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.5);">Plataformas & Packs de Design</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 75;">🎨 Freepik</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 76;">🎨 Brusheezy</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 77;">🎨 Canva Pro</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 78;">🎨 Envato Elements</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 79;">🎨 Adobe PhotoShop 2024</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 80;">🎨 Adobe Ilustrator</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 81;">🎨 AdobeStock</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 82;">🎨 Artgrid</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 83;">🎨 Artlist</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 84;">🎨 Audiio</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 85;">🎨 baixardesign</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 86;">🎨 Creative Fabrica</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 87;">🎨 Deeezy</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 88;">🎨 Elegantflyer</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 89;">🎨 Epidemicsound</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 90;">🎨 Flaticon</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 91;">🎨 Graphicpear</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 92;">🎨 Iconscout</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 93;">🎨 Lordicon</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 94;">🎨 Lovepik</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 95;">🎨 Monster one</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 96;">🎨 Motion Array</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 97;">🎨 Motion Elements</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 98;">🎨 Pikbest</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 99;">🎨 Pixeden</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 100;">🎨 Pixelsquid</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 101;">🎨 Pngtree</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 102;">🎨 Rawpixel</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 103;">🎨 StoryBlocks</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 104;">🎨 Uplabs</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 105;">🎨 Vecteezy</div>
+            </div>
+        </section>
+
+        <!-- Plataformas de I.A (DICLOAK) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text">Plataformas de I.A (DICLOAK)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 106;">💻 Cramly</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 107;">💻 ElevenLabs</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 108;">💻 Chatgpt 4</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 109;">💻 Code Quick</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 110;">💻 Claude IA</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 111;">💻 GPT Max</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 112;">💻 Gamma App</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 113;">💻 My imagens</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 114;">💻 Copy Generator</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 115;">💻 Vdtao</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 116;">💻 Clonador de Voz</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 117;">💻 Ideogram</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 118;">💻 Ebook generator</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 119;">💻 Zap Voice Pro</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 120;">💻 BK Reviews</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 121;">💻 CapCut Pro</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 122;">💻 Leonardo Ai</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 123;">💻 Midjourney</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 124;">💻 Toons Ai</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 125;">💻 Vectorize</div>
+            </div>
+        </section>
+
+        <!-- Plataformas de Streaming (DICLOAK) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text">Streaming (DICLOAK)</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 126;">⭐️ Disney+</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 127;">⭐️ Prime Vídeo</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 128;">⭐️ Crunchyroll</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 129;">⭐️ Hbo Max</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 130;">⭐️ Star+</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 131;">⭐️ Paramount+</div>
+            </div>
+        </section>
+
+        <!-- Bônus -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-8 text-center glow-text" style="text-shadow: 0 0 8px rgba(217, 70, 239, 0.8), 0 0 20px rgba(217, 70, 239, 0.5);">Bônus Exclusivos</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 132;">🏆 O único que tem Bk Reviews!</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 133;">🏆 Artes do Canva</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 134;">🏆 Zap Voice Pro</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 135;">🏆 Agentes da China</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 136;">🏆 Ferramentas P.D.M</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 137;">🏆 Pack Landing Pages Editáveis</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 138;">🏆 Páginas de Vendas Editáveis</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 139;">🏆 Link de Afiliação</div>
+                <div class="tool-card fade-in-card rounded-lg" style="--order: 140;">🏆 App Notificação Fake</div>
+            </div>
+        </section>
+        
+        <!-- Seção de Cursos -->
+        <section class="my-16 text-center bg-slate-900/50 border border-green-500/30 rounded-lg p-8 max-w-4xl mx-auto shadow-lg shadow-green-500/10">
+            <h2 class="text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-green-300 via-emerald-400 to-teal-500 mb-3">
+                MAIS DE 20 MIL CURSOS
+            </h2>
+            <p class="text-slate-300 mb-6">Cursos atualizados 2025 todos os meses.</p>
+            <a href="https://docs.google.com/spreadsheets/d/1bUJDK87XfShlQZCCkUbeIzz6V7wLa-SO/edit?pli=1&gid=1864056529#gid=1864056529" target="_blank" class="inline-block bg-green-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-green-700 transition-colors shadow-lg shadow-green-500/20 transform hover:scale-105">
+                Ver Lista Completa de Cursos 👇
+            </a>
+            <p class="text-slate-400 mt-8 text-sm italic">
+                Além de tudo isso, tem muito mais dentro da estrutura e suas listas estão nos tópicos ou sendo montadas...
+            </p>
+        </section>
+
+        <!-- CTA Final -->
+        <div class="text-center my-16">
+            <a href="https://plusdigitalblack.com.br" target="_blank" class="cta-button inline-block bg-pink-600 text-white font-bold py-4 px-10 rounded-lg hover:bg-pink-700 transition-colors text-xl shadow-lg">
+                QUERO ACESSO A TUDO ISSO AGORA!
+            </a>
+        </div>
+
+
+    </div>
+
+    <!-- Estrutura do Pop-up -->
+    <div id="popup" class="popup-overlay">
+        <div class="popup-content">
+            <div id="popup-close" class="popup-close">&times;</div>
+            <h3 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 mb-4">Oportunidade Única!</h3>
+            <p class="text-slate-200 mb-6">Conheça o Fórum Plus Digital Black com mais de 10 milhões de conteúdos digitais, sistemas, cursos e ferramentas.</p>
+            <a href="https://plusdigitalblack.com.br" target="_blank" class="inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors shadow-lg shadow-blue-500/20">
+                Explorar Agora!
+            </a>
+            <div class="popup-timer-bar"></div>
+        </div>
+    </div>
+
+    <!-- Container das Notificações -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const popup = document.getElementById('popup');
+            const popupClose = document.getElementById('popup-close');
+            const notificationContainer = document.getElementById('notification-container');
+            let popupTimeout;
+
+            // --- Lógica do Pop-up ---
+            const showPopup = () => {
+                if (popup.classList.contains('active')) return; // Não mostra se já estiver ativo
+                popup.classList.add('active');
+                // Auto-fecha após 10 segundos
+                popupTimeout = setTimeout(hidePopup, 10000);
+            };
+
+            const hidePopup = () => {
+                popup.classList.remove('active');
+                clearTimeout(popupTimeout);
+            };
+
+            popupClose.addEventListener('click', hidePopup);
+            // Fecha se clicar fora do conteúdo do popup
+            popup.addEventListener('click', (e) => {
+                if (e.target === popup) {
+                    hidePopup();
+                }
+            });
+
+            // Mostra o popup 30 segundos após carregar, e depois a cada 2 minutos
+            setTimeout(() => {
+                showPopup();
+                setInterval(showPopup, 120000); // 120000ms = 2 minutos
+            }, 30000); // 30000ms = 30 segundos
+
+
+            // --- Lógica das Notificações ---
+            const showNotification = (message) => {
+                const notif = document.createElement('div');
+                notif.className = 'notification';
+                notif.textContent = message;
+                notificationContainer.appendChild(notif);
+
+                // Remove a notificação do DOM após a animação de saída
+                setTimeout(() => {
+                    notif.remove();
+                }, 5500); // tempo da animação de entrada + tempo visível + tempo de saída
+            };
+
+            // Mostra a primeira notificação após 5 segundos
+            setTimeout(() => {
+                showNotification('As ferramentas mais poderosas com o menor preço!');
+            }, 5000);
+            
+             // Mostra outra notificação após 25 segundos
+            setTimeout(() => {
+                showNotification('Acesso imediato a todo o acervo digital!');
+            }, 25000);
+
+        });
+    </script>
+
+</body>
+</html>
